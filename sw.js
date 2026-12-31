@@ -8,8 +8,8 @@
 // - A new update is first fetched completely, and only then takes over: when no page of the old one is open any more.
 // - The play diary (/plays), older updates (/v/<number>/) and replays (?replay=) are left alone: always the network.
 
-const VERSION = "d75c0198b222";
-const FILES = ["assets/bangers-latin-400-normal-BJhzaRUP.woff2","assets/index-Bbv8zXDd.js","assets/index-BlVYq5ZV.css","./","manifest.webmanifest"];
+const VERSION = "c2fabc4bdb70";
+const FILES = ["assets/bangers-latin-400-normal-BJhzaRUP.woff2","assets/index-DFynfed9.js","assets/index-DQHvDPAo.css","./","manifest.webmanifest"];
 /** The folder the game is in, for example "/" or "/games/rouge-drift/". */
 const FOLDER = new URL("./", self.location.href).pathname;
 const PREFIX = `rouge-drift ${FOLDER} `;
