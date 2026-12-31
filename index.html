@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="theme-color" content="#3a2440" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Rouge Drift" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a4e'/%3E%3Cpath d='M7 22q3-13 18-13' stroke='%23fff1dc' stroke-width='5' fill='none'/%3E%3C/svg%3E"
+    />
+    <title>Rouge Drift</title>
+    <script type="module" crossorigin src="./assets/index-Bbv8zXDd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BlVYq5ZV.css">
+    <link rel="preload" href="./assets/bangers-latin-400-normal-BJhzaRUP.woff2" as="font" type="font/woff2" crossorigin="">
+    <meta name="version" content="d75c0198b222" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="marks"></div>
+    <div id="stick"><i></i></div>
+
+    <div id="hud" hidden>
+      <div class="row">
+        <b id="money">$0</b><b id="gain"></b>
+        <span id="hits"></span>
+        <button id="pause-button" type="button" aria-label="Pause"><i></i><i></i></button>
+      </div>
+      <div id="next">
+        <b id="next-number">1</b>
+        <div id="next-boxes"></div>
+        <small id="next-left"></small>
+        <span id="stars" aria-label="Wanted"></span>
+      </div>
+      <div id="goal" hidden>
+        <b id="goal-name"></b><small id="goal-count"></small><span id="goal-far"></span>
+        <div><i id="goal-bar"></i></div>
+        <b id="goal-time"></b>
+      </div>
+      <div id="prize" hidden><div id="prize-strip"></div></div>
+      <div id="power" hidden>
+        <b id="power-name"></b>
+        <div><i id="power-bar"></i></div>
+      </div>
+      <p id="radio" hidden></p>
+      <p id="tip"></p>
+    </div>
+
+    <main id="menu" class="screen" hidden>
+      <h1>Rouge <br />Drift</h1>
+      <p>
+        You deliver pizza, and you drive too fast. Hold and point to steer, let go for nitro. Be there while
+        the pizza is hot, and you win a box.
+      </p>
+      <div class="styles picker" role="group" aria-label="Art style"></div>
+      <button id="play" class="main" type="button">Drive</button>
+      <button class="install" type="button">Install for a permanent extra life</button>
+      <p id="best"></p>
+      <p id="found"></p>
+    </main>
+
+    <section id="upgrades" class="screen" hidden>
+      <h2>Pick one</h2>
+      <ul id="have" class="tags"></ul>
+      <div id="cards"></div>
+    </section>
+
+    <section id="pause" class="screen" hidden>
+      <h2>Paused</h2>
+      <ul id="owned" class="tags"></ul>
+      <div class="styles picker" role="group" aria-label="Art style"></div>
+      <button id="resume" class="main" type="button">Keep driving</button>
+      <button id="quit" type="button">Stop this run</button>
+    </section>
+
+    <section id="end" class="screen" hidden>
+      <h2 id="end-title"></h2>
+      <p id="end-why"></p>
+      <div>
+        <b id="end-money"></b>
+        <p id="end-best"></p>
+      </div>
+      <ul id="facts"></ul>
+      <ul id="pairs"></ul>
+      <ul id="end-owned" class="tags"></ul>
+      <button id="again" class="main" type="button">Drive again</button>
+      <div class="pair">
+        <button id="to-menu" type="button">Menu</button>
+        <button class="install" type="button">Install for a permanent extra life</button>
+      </div>
+    </section>
+  </body>
+</html>
