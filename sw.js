@@ -8,11 +8,16 @@
 // - A new update is first fetched completely, and only then takes over: when no page of the old one is open any more.
 // - The play diary (/plays), older updates (/v/<number>/) and replays (?replay=) are left alone: always the network.
 
-const VERSION = "d322c18c8327";
-const FILES = ["assets/bangers-latin-400-normal-BJhzaRUP.woff2","assets/index-CMBqHXvo.js","assets/index-DdXBYnj3.css","./","manifest.webmanifest"];
+const VERSION = "42034c5a6f8d";
+const FILES = ["assets/bangers-latin-400-normal-BJhzaRUP.woff2","assets/index-C4saai3Z.css","assets/index-hceK6fo9.js","./","manifest.webmanifest"];
 /** The folder the game is in, for example "/" or "/games/rouge-drift/". */
 const FOLDER = new URL("./", self.location.href).pathname;
 const PREFIX = `rouge-drift ${FOLDER} `;
+/** What src/Reminder.ts writes down for the reminder. A new update leaves it alone. */
+const REMINDER = `reminder ${FOLDER}`;
+/** It only speaks between these hours, and after so many reminders without a run it is quiet until you play again. */
+const AWAKE = { from: 10, until: 21 };
+const MOST_UNANSWERED = 3;
 const CACHE = PREFIX + VERSION;
 /** How long a start waits for the network before it takes the copy, in milliseconds. */
 const PATIENCE = 3000;
@@ -61,4 +66,41 @@ async function openPage(request) {
 async function fromCopy(request) {
   const cache = await caches.open(CACHE);
   return (await cache.match(request)) ?? (await caches.match(request)) ?? fetch(request);
+}
+
+// ---- the reminder: the phone wakes this up once or twice a day, also when the game is closed
+
+self.addEventListener("periodicsync", (event) => {
+  if (event.tag === "reminder") event.waitUntil(remind());
+});
+
+/** At most one a day, and none on a day that you have played. */
+async function remind() {
+  const cache = await caches.open(REMINDER);
+  const note = await (await cache.match("./reminder.json"))?.json();
+  const now = new Date();
+  const isToday = (time) => new Date(time).toDateString() === now.toDateString();
+  if (!note?.isOn || isToday(note.playedAt) || isToday(note.shownAt)) return;
+  if (now.getHours() < AWAKE.from || now.getHours() >= AWAKE.until) return;
+  if (note.unanswered >= MOST_UNANSWERED) return;
+  const changed = { ...note, shownAt: now.getTime(), unanswered: note.unanswered + 1 };
+  await cache.put("./reminder.json", new Response(JSON.stringify(changed)));
+  await self.registration.showNotification("The pizzas are getting cold", {
+    body: note.text || "Mama has an order for you.",
+    icon: "./icons/icon-192.png",
+    badge: "./icons/badge.png",
+    tag: "reminder", // a new one takes the place of the old one
+  });
+}
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(openGame());
+});
+
+/** The game that is open already, or else a new run. */
+async function openGame() {
+  const pages = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  const page = pages.find(({ url }) => new URL(url).pathname === FOLDER);
+  return page ? page.focus() : self.clients.openWindow("./?play");
 }

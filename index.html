@@ -15,15 +15,22 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a4e'/%3E%3Cpath d='M7 22q3-13 18-13' stroke='%23fff1dc' stroke-width='5' fill='none'/%3E%3C/svg%3E"
     />
     <title>Rouge Drift</title>
-    <script type="module" crossorigin src="./assets/index-CMBqHXvo.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DdXBYnj3.css">
+    <script type="module" crossorigin src="./assets/index-hceK6fo9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C4saai3Z.css">
     <link rel="preload" href="./assets/bangers-latin-400-normal-BJhzaRUP.woff2" as="font" type="font/woff2" crossorigin="">
-    <meta name="version" content="d322c18c8327" />
+    <meta name="version" content="42034c5a6f8d" />
   </head>
   <body>
     <canvas id="view"></canvas>
     <div id="marks"></div>
     <div id="stick"><i></i></div>
+    <button id="nitro" type="button" aria-label="Nitro">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M13 1c1 5 7 7 7 14a8 8 0 0 1-16 0c0-4 2-6 3-9 1 2 2 3 3 3 1-2 2-4 3-8z" />
+        <path d="M12 12c1 2 3 3 3 6a3 3 0 0 1-6 0c0-2 2-3 3-6z" />
+      </svg>
+      <b id="nitro-spare"></b>
+    </button>
 
     <div id="hud" hidden>
       <div class="row">
@@ -35,7 +42,7 @@
         <b id="next-number">1</b>
         <div id="next-boxes"></div>
         <small id="next-left"></small>
-        <span id="level" aria-label="Level"><b id="level-number">1</b><i></i><i></i><i></i></span>
+        <span id="day-sign"><b id="day-number">Day 1</b><i></i><b id="day-count"></b></span>
       </div>
       <div id="boss" hidden>
         <b id="boss-name"></b>
@@ -53,23 +60,53 @@
     <main id="menu" class="screen" hidden>
       <h1>Rouge <br />Drift</h1>
       <p>
-        You deliver pizza, and you drive too fast. Hold and point to steer, let go for nitro. Bring the pizza
-        round hot: every third one wins you a box.
+        Deliver all the pizzas of the day, and drive too fast. Hold and point to steer. Tap the flame for
+        nitro, or aim and let go. Every third hot pizza wins you a box.
       </p>
       <div class="styles picker" role="group" aria-label="Art style"></div>
       <button id="play" class="main" type="button">Drive</button>
       <button class="install" type="button">
         <span>Install for a permanent extra life<small>Unlocks after 30 seconds in the game</small></span>
       </button>
+      <button class="to-shop" type="button"></button>
       <button class="widget" type="button" hidden>Put the widget on your home screen</button>
+      <button class="reminder" type="button" hidden></button>
       <p id="best"></p>
       <p id="found"></p>
     </main>
+
+    <section id="shop" class="screen" hidden>
+      <div class="row">
+        <h2>Shop</h2>
+        <b id="bank"></b>
+      </div>
+      <div class="row">
+        <button id="scooter-before" type="button" aria-label="The scooter before this one">&#9664;</button>
+        <p><b id="scooter-name"></b><span id="scooter-text"></span></p>
+        <button id="scooter-after" type="button" aria-label="The next scooter">&#9654;</button>
+      </div>
+      <button id="scooter-take" type="button"></button>
+      <div id="parts"></div>
+      <div class="pair">
+        <button id="shop-menu" type="button">Menu</button>
+        <button id="shop-drive" class="main" type="button">Drive</button>
+      </div>
+    </section>
 
     <section id="upgrades" class="screen" hidden>
       <h2>Pick one</h2>
       <ul id="have" class="tags"></ul>
       <div id="cards"></div>
+    </section>
+
+    <section id="evening" class="screen" hidden>
+      <h2 id="evening-title"></h2>
+      <p id="evening-bank"></p>
+      <ul id="evening-facts" class="facts"></ul>
+      <p id="tomorrow"></p>
+      <ol id="week"></ol>
+      <button id="next-day" class="main" type="button"></button>
+      <button class="to-shop" type="button"></button>
     </section>
 
     <section id="pause" class="screen" hidden>
@@ -87,13 +124,16 @@
       <div>
         <b id="end-money"></b>
         <p id="end-best"></p>
+        <p id="end-bank"></p>
       </div>
-      <ul id="facts"></ul>
+      <ul id="facts" class="facts"></ul>
       <ul id="pairs"></ul>
       <ul id="end-owned" class="tags"></ul>
       <button id="again" class="main" type="button">Drive again</button>
       <div class="pair">
         <button id="to-menu" type="button">Menu</button>
+        <button class="to-shop" type="button"></button>
+        <button class="reminder" type="button" hidden></button>
         <button class="install" type="button">
           <span>Install for a permanent extra life<small>Unlocks after 30 seconds in the game</small></span>
         </button>
