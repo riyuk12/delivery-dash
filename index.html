@@ -15,14 +15,19 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a4e'/%3E%3Cpath d='M7 22q3-13 18-13' stroke='%23fff1dc' stroke-width='5' fill='none'/%3E%3C/svg%3E"
     />
     <title>Rouge Drift</title>
-    <script type="module" crossorigin src="./assets/index-hceK6fo9.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C4saai3Z.css">
+    <script type="module" crossorigin src="./assets/index-CPxe8Ru1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CmLAMI8N.css">
     <link rel="preload" href="./assets/bangers-latin-400-normal-BJhzaRUP.woff2" as="font" type="font/woff2" crossorigin="">
-    <meta name="version" content="42034c5a6f8d" />
+    <meta name="version" content="bc49fdd7f0fe" />
   </head>
   <body>
     <canvas id="view"></canvas>
     <div id="marks"></div>
+    <div id="title-card" aria-hidden="true" hidden>
+      <small></small>
+      <b></b>
+      <span></span>
+    </div>
     <div id="stick"><i></i></div>
     <button id="nitro" type="button" aria-label="Nitro">
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -42,7 +47,8 @@
         <b id="next-number">1</b>
         <div id="next-boxes"></div>
         <small id="next-left"></small>
-        <span id="day-sign"><b id="day-number">Day 1</b><i></i><b id="day-count"></b></span>
+        <b id="day-number">Day 1</b>
+        <span id="to-go"><i></i><b id="to-go-text"></b></span>
       </div>
       <div id="boss" hidden>
         <b id="boss-name"></b>
@@ -58,21 +64,26 @@
     </div>
 
     <main id="menu" class="screen" hidden>
-      <h1>Rouge <br />Drift</h1>
-      <p>
-        Deliver all the pizzas of the day, and drive too fast. Hold and point to steer. Tap the flame for
-        nitro, or aim and let go. Every third hot pizza wins you a box.
-      </p>
+      <h1><span>Rouge </span><span>Drift</span></h1>
+      <p class="slogan">Licensed and dangerous</p>
+      <button class="to-settings gear" type="button" aria-label="Settings"><i></i><i></i><i></i></button>
       <div class="styles picker" role="group" aria-label="Art style"></div>
-      <button id="play" class="main" type="button">Drive</button>
-      <button class="install" type="button">
-        <span>Install for a permanent extra life<small>Unlocks after 30 seconds in the game</small></span>
-      </button>
-      <button class="to-shop" type="button"></button>
-      <button class="widget" type="button" hidden>Put the widget on your home screen</button>
-      <button class="reminder" type="button" hidden></button>
+      <div id="region" hidden>
+        <button id="region-before" type="button" aria-label="The region before this one">&#9664;</button>
+        <p><small id="region-number"></small><b id="region-name"></b><span id="region-text"></span></p>
+        <button id="region-after" type="button" aria-label="The next region">&#9654;</button>
+      </div>
+      <p id="how-to">Hold and point to steer. Tap the flame for nitro. Deliver all pizzas of the day.</p>
+      <button id="play" class="main start" type="button">Start the shift</button>
+      <div class="pair">
+        <button class="to-shop" type="button"></button>
+        <button class="install" type="button">
+          <span>Install: +1 life for good<small>Unlocks after 30 seconds in the game</small></span>
+        </button>
+        <button class="widget" type="button" hidden>Widget for your home screen</button>
+        <button class="reminder" type="button" hidden></button>
+      </div>
       <p id="best"></p>
-      <p id="found"></p>
     </main>
 
     <section id="shop" class="screen" hidden>
@@ -101,10 +112,11 @@
 
     <section id="evening" class="screen" hidden>
       <h2 id="evening-title"></h2>
-      <p id="evening-bank"></p>
+      <p id="evening-bank" class="slab"></p>
       <ul id="evening-facts" class="facts"></ul>
       <p id="tomorrow"></p>
       <ol id="week"></ol>
+      <button id="travel" class="main" type="button" hidden></button>
       <button id="next-day" class="main" type="button"></button>
       <button class="to-shop" type="button"></button>
     </section>
@@ -115,12 +127,36 @@
       <ul id="owned" class="tags"></ul>
       <div class="styles picker" role="group" aria-label="Art style"></div>
       <button id="resume" class="main" type="button">Keep driving</button>
-      <button id="quit" type="button">Stop this run</button>
+      <div class="pair">
+        <button class="to-settings" type="button">Settings</button>
+        <button id="quit" type="button">Stop this run</button>
+      </div>
+    </section>
+
+    <section id="settings" class="screen" hidden>
+      <h2>Settings</h2>
+      <div id="switches"></div>
+      <h3>Joystick</h3>
+      <div id="stick-kinds" class="picker" role="group" aria-label="Joystick"></div>
+      <p id="stick-text"></p>
+      <h3 id="sides-title"></h3>
+      <div id="stick-sides" class="picker" role="group" aria-labelledby="sides-title"></div>
+      <button id="place-flame" type="button">Move the nitro button</button>
+      <button id="settings-back" class="main" type="button">Done</button>
+    </section>
+
+    <section id="placer" hidden>
+      <p><b>Drag the flame</b> to where your other thumb is.</p>
+      <div>
+        <button id="placer-reset" type="button">Back to normal</button>
+        <button id="placer-done" type="button">Done</button>
+      </div>
     </section>
 
     <section id="end" class="screen" hidden>
       <h2 id="end-title"></h2>
-      <p id="end-why"></p>
+      <b id="stamp"></b>
+      <p id="end-why" class="slab"></p>
       <div>
         <b id="end-money"></b>
         <p id="end-best"></p>
@@ -139,5 +175,7 @@
         </button>
       </div>
     </section>
+
+    <div id="wipe" aria-hidden="true"><i></i></div>
   </body>
 </html>
